@@ -11,23 +11,19 @@ mkdir -p /apps/bamboo-agent/bin
 cd /apps/bamboo-agent/bin
 wget http://bamboo.acme.com/agentServer/agentInstaller/atlassian-bamboo-agent-installer-5.9.3.jar
 ```
-
 2. Run the installer with arguments
 ```bash
 java -Dbamboo.home=/apps/bamboo-agent -jar /apps/bamboo-agent/bin/atlassian-bamboo-agent-installer-5.9.3.jar http://bamboo.acme.com/agentServer/ 
 # allow to start
 # CTRL-C
 ```
-
 3. Setup as a service
 ```bash
 sudo ln -s /apps/bamboo-agent/bin/bamboo-agent.sh /etc/init.d/bamboo-agent
 sudo update-rc.d bamboo-agent defaults
 ```
-
 4. Authenticate the agent
 Once the agent is online, you will have to approve access to it on the Agents page.  If the agent has DHCP, you may want to edit the IP address and approve the subnet i.e. change `10.1.10.22` to `10.1.10.*`.
-
 5. The agent registration
 Upon approval, the agent should be visible with a link in the `Online Remote Agents` section.  If it is not, make sure that you are allowing the broker url to connect.  This may require opening a port.  For the uncomplicated firewall, the command to open the default port is `sudo ufw allow 54663/tcp`
 
