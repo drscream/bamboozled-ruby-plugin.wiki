@@ -28,6 +28,12 @@ sudo ln -s /apps/bamboo-agent/bin/bamboo-agent.sh /etc/init.d/bamboo-agent
 sudo update-rc.d bamboo-agent defaults
 ```
 
+4. Authenticate the agent
+Once the agent is online, you will have to approve access to it on the Agents page.  If the agent has DHCP, you may want to edit the IP address and approve the subnet i.e. change `10.1.10.22` to `10.1.10.*`.
+
+5. The agent registration
+Upon approval, the agent should be visible with a link in the `Online Remote Agents` section.  If it is not, make sure that you are allowing the broker url to connect.  This may require opening a port.  For the uncomplicated firewall, the command to open the default port is `sudo ufw allow 54663/tcp`
+
 ## FAQ and Gotchas
 
 ### Environment variable bug
@@ -41,4 +47,7 @@ This has been [reported as BAM-16205](https://jira.atlassian.com/browse/BAM-1620
 
 ### Auto-detection of agent server capabilities
 
-I've found that if I add a new RVM gemset, capabilities will only show up if I restart the bamboo agent.  It may have a re-detection time, but it is quick and easy to restart with `sudo service bamboo-agent restart`
+I've found that if I add a new RVM gemset, capabilities will only show up if I restart the bamboo agent.  It may have a re-detection time, but it is quick and easy to restart with `sudo service bamboo-agent restart`.  New capabilities will show up immediately after the restart.
+
+### Agent doesn't show up in the `Online Remote Agents`
+If the `Online Remote Agents` tab has only log statements like `A remote agent is loading on xyz (127.0.0.1)`, your broker url may be connected.  If you are using `ufw`, open the port with `sudo ufw allow 54663/tcp`.  See open ports with `sudo ufw status`
