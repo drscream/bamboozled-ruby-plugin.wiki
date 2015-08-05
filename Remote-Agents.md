@@ -11,11 +11,15 @@ mkdir -p /apps/bamboo-agent/bin
 cd /apps/bamboo-agent/bin
 wget http://bamboo.acme.com/agentServer/agentInstaller/atlassian-bamboo-agent-installer-5.9.3.jar
 ```
+
+
 2. Run the installer with arguments 
 ```bash
 java -Dbamboo.home=/apps/bamboo-agent -jar /apps/bamboo-agent/bin/atlassian-bamboo-agent-installer-5.9.3.jar http://bamboo.acme.com/agentServer/ 
 # allow to start
-# CTRL-C ```
+# CTRL-C 
+```
+
 
 3. Setup as a service
 ```bash
