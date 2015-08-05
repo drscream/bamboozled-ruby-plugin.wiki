@@ -1,6 +1,6 @@
 ## Overview
 
-Remote agents work with the bamboozled-ruby-plugin.   This plugin adds both the `ruby` and `xvfb-run` capability types.  While auto-detection of these capabilities is the default on the remote agent, you may choose to setup shared capabilities if you choose.
+Remote agents work with the bamboozled-ruby-plugin.   This plugin adds both the `ruby` and `xvfb-run` capability types.  While auto-detection of these capabilities is the default on the remote agent, you may choose to setup shared capabilities manually as well.
 
 ## Installation
 This guide assumes the installer jar to be retrieved to `/apps/bamboo-agent/bin` with the bamboo agent home directory to be `/apps/bamboo-agent` and the master server url to be `http://bamboo.acme.com/agentServer/`
