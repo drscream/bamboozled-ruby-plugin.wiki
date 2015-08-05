@@ -31,7 +31,7 @@ sudo update-rc.d bamboo-agent defaults
 ## FAQ and Gotchas
 
 ### Environment variable bug
-As of 5.9.3, the remote agent's `bamboo-agent.sh` has a bug in the shell script (which was fixed by the original vendor over 3 years ago).  This will usually manifest with a complaint about a missing environment variable such as `HOME` in rspec:
+As of 5.9.3, the remote agent's `bamboo-agent.sh` has a bug in the shell script (which was fixed by the original vendor over 2 years ago).  This will usually manifest with a complaint about a missing environment variable such as `HOME` in rspec:
 
 ```bash
 WARNING: Unable to find ~/.rspec because the HOME environment variable is not set.
