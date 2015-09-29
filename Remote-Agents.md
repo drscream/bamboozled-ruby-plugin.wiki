@@ -19,7 +19,37 @@ java -Dbamboo.home=/apps/bamboo-agent -jar /apps/bamboo-agent/bin/atlassian-bamb
 # CTRL-C 
 ```
 
-#### Setup as a service
+#### Setup as a systemd service
+
+```bash
+vi /etc/systemd/system/bamboo-agent.service
+```
+
+Contents (be sure to adjust paths and user/group):
+```bash
+[Unit]
+Description=Atlassian Bamboo Agent
+After=syslog.target network.target
+   
+[Service]
+Type=forking
+User=apps
+Group=apps
+ExecStart=/apps/bamboo-agent/bin/bamboo-agent.sh start
+ExecStop=/apps/bamboo-agent/bin/bamboo-agent.sh stop
+   
+[Install]
+WantedBy=multi-user.target
+```
+
+Then reload and start it (as root or using sudo)
+
+```bash
+systemctl daemon-reload
+systemctl start bamboo-agent
+```
+
+#### Setup as an init.d service
 ```bash
 sudo ln -s /apps/bamboo-agent/bin/bamboo-agent.sh /etc/init.d/bamboo-agent
 sudo update-rc.d bamboo-agent defaults
